@@ -103,7 +103,7 @@ dev-pytest = [
   "pytest-mock == 3.17.0",
   "pytest-asyncio == 1.5.0",
   "async-solipsism == 0.10",
-  "deepdiff == 9.1.0",
+  "deepdiff == 9.2.1",
 ]
 dev = [
   "frequenz-client-electricity-trading[dev-mkdocs,dev-flake8,dev-formatting,dev-mkdocs,dev-mypy,dev-noxfile,dev-pylint,dev-pytest]",
