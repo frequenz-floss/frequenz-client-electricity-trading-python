@@ -87,7 +87,7 @@ dev-mypy = [
   "grpc-stubs == 1.53.0.6",
   "pandas-stubs == 3.1.0.261029",
   "types-Markdown == 3.11.4.20261128",
-  "types-protobuf == 7.35.1.20260906",
+  "types-protobuf == 7.35.1.20261122",
   # For checking the noxfile, docs/ script, and tests
   "frequenz-client-electricity-trading[dev-mkdocs,dev-noxfile,dev-pytest]",
 ]
