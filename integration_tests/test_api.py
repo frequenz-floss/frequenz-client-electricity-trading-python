@@ -494,15 +494,15 @@ async def test_create_order_maximum_quantity_precision_exceeded(
 
 
 async def test_cancel_non_existent_order(trader: _TestTrader) -> None:
-    """Test canceling a non-existent order and expecting an error."""
-    non_existent_order_id = 999999
+    """Check that cancelling a missing order returns NOT_FOUND."""
+    # Use the largest signed 64-bit ID to avoid colliding with generated order IDs.
+    non_existent_order_id = 2**63 - 1
     with pytest.raises(grpc.aio.AioRpcError) as excinfo:
         await trader.client.cancel_gridpool_order(
             GRIDPOOL_ID, order_id=non_existent_order_id
         )
-    assert (
-        excinfo.value.code() == grpc.StatusCode.NOT_FOUND
-    ), "Cancelling non-existent order should return an error"
+    assert excinfo.value.code() == grpc.StatusCode.NOT_FOUND
+    assert excinfo.value.details() == "Order not found"
 
 
 async def test_cancel_already_cancelled_order(trader: _TestTrader) -> None:
