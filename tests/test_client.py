@@ -141,7 +141,7 @@ async def test_stream_gridpool_orders(set_up: SetupParams) -> None:
         return_value=_FakeAsyncIterable()
     )
 
-    set_up.client.gridpool_orders_stream(set_up.gridpool_id)
+    _ = set_up.client.gridpool_orders_stream(set_up.gridpool_id).new_receiver()
     await asyncio.sleep(0)
 
     set_up.mock_stub.ReceiveGridpoolOrdersStream.assert_called_once()
@@ -177,6 +177,7 @@ async def test_stream_gridpool_orders_with_optional_inputs(set_up: SetupParams) 
     )
     assert same_stream is stream
 
+    _ = stream.new_receiver()
     await asyncio.sleep(0)
 
     set_up.mock_stub.ReceiveGridpoolOrdersStream.assert_called_once()
@@ -206,6 +207,7 @@ async def test_stream_gridpool_orders_with_empty_order_ids(
 
     assert same_stream is stream
 
+    _ = stream.new_receiver()
     await asyncio.sleep(0)
     set_up.mock_stub.ReceiveGridpoolOrdersStream.assert_called_once()
     await stream.stop()
@@ -219,9 +221,9 @@ async def test_stream_gridpool_trades(
         return_value=_FakeAsyncIterable()
     )
 
-    set_up.client.gridpool_trades_stream(
+    _ = set_up.client.gridpool_trades_stream(
         gridpool_id=set_up.gridpool_id, market_side=set_up.side
-    )
+    ).new_receiver()
     await asyncio.sleep(0)
 
     set_up.mock_stub.ReceiveGridpoolTradesStream.assert_called_once()
@@ -239,7 +241,7 @@ async def test_receive_public_trades(
     # Fields to filter for
     trade_states = [TradeState.ACTIVE]
 
-    set_up.client.receive_public_trades(states=trade_states)
+    _ = set_up.client.receive_public_trades(states=trade_states).new_receiver()
     await asyncio.sleep(0)
 
     set_up.mock_stub.ReceivePublicTradesStream.assert_called_once()
@@ -523,11 +525,15 @@ async def test_receive_public_order_book(
     set_up: SetupParams,
 ) -> None:
     """Test the method receiving public order book."""
-    set_up.client.receive_public_order_book(
+    set_up.mock_stub.ReceivePublicOrderBookStream = Mock(
+        return_value=_FakeAsyncIterable()
+    )
+
+    _ = set_up.client.receive_public_order_book(
         delivery_period=set_up.delivery_period,
         delivery_area=set_up.delivery_area,
         side=set_up.side,
-    )
+    ).new_receiver()
     await asyncio.sleep(0)
 
     set_up.mock_stub.ReceivePublicOrderBookStream.assert_called_once()
