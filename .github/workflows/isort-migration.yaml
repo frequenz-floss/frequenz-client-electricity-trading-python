@@ -69,7 +69,7 @@ jobs:
           # Read/update pull request metadata and labels.
           permission-pull-requests: write
       - name: Migrate
-        uses: frequenz-floss/gh-action-dependabot-migrate@e93e3b50930132717c9aabdd09413a6737d4b7ef # v1.3.0
+        uses: frequenz-floss/gh-action-dependabot-migrate@310b0e7a8fadb34329f4532913073644d8ee8516 # v1.3.1
         with:
           migration-script: |
             import os
